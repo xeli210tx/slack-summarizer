@@ -1,0 +1,77 @@
+{
+  "_metadata": {
+    "major_version": 2,
+    "minor_version": 0
+  },
+  "display_information": {
+    "name": "SlackSummarizer",
+    "description": "AI-powered Slack conversation summarizer. Summarize any channel by date range with a single command.",
+    "background_color": "#4A9EFF",
+    "long_description": "Never miss what happened in a busy Slack channel again. SlackSummarizer uses AI to analyze conversations and extract:\n\n• TL;DR summary\n• Who participated most\n• Decisions made\n• Action items with assignments\n• Unresolved threads\n• Key points\n\nSimply type /summarize, select a channel and date range, and get a structured summary posted back to the channel in seconds."
+  },
+  "features": {
+    "app_home": {
+      "home_tab_enabled": true,
+      "messages_tab_enabled": true,
+      "messages_tab_read_only_enabled": false
+    },
+    "bot_user": {
+      "display_name": "SlackSummarizer",
+      "always_online": false
+    },
+    "slash_commands": [
+      {
+        "command": "/summarize",
+        "url": "https://YOUR_DEPLOYMENT_URL/slack/events",
+        "description": "Summarize a Slack channel conversation with AI",
+        "usage_hint": "[channel] [start date] [end date]",
+        "should_escape": false
+      }
+    ]
+  },
+  "oauth_config": {
+    "redirect_urls": [
+      "https://YOUR_DEPLOYMENT_URL/slack/oauth_redirect"
+    ],
+    "scopes": {
+      "bot": [
+        "channels:history",
+        "channels:read",
+        "groups:history",
+        "groups:read",
+        "im:history",
+        "im:read",
+        "im:write",
+        "mpim:history",
+        "mpim:read",
+        "mpim:write",
+        "chat:write",
+        "chat:write.public",
+        "users:read",
+        "users:read.email",
+        "app_mentions:read",
+        "reactions:read",
+        "reactions:write"
+      ]
+    }
+  },
+  "settings": {
+    "event_subscriptions": {
+      "request_url": "https://YOUR_DEPLOYMENT_URL/slack/events",
+      "bot_events": [
+        "app_mention",
+        "message.channels",
+        "message.groups",
+        "message.im",
+        "message.mpim"
+      ]
+    },
+    "interactivity": {
+      "is_enabled": true,
+      "request_url": "https://YOUR_DEPLOYMENT_URL/slack/events"
+    },
+    "org_deploy_enabled": false,
+    "socket_mode_enabled": false,
+    "token_rotation_enabled": false
+  }
+}
